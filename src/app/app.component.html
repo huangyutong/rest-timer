@@ -1,0 +1,23 @@
+<div class="popup-root">
+  <header class="popup-header">
+    <span class="logo">🐱</span>
+    <span class="title">Rest Timer</span>
+  </header>
+
+  <app-timer-display
+    [phase]="state().phase"
+    [status]="state().status"
+    [minutes]="minutes()"
+    [seconds]="seconds()"
+    (start)="start()"
+    (pause)="pause()"
+    (reset)="reset()"
+  />
+
+  <app-settings-panel
+    [settings]="state().settings"
+    (changed)="updateSettings($event)"
+  />
+
+  <app-memo />
+</div>

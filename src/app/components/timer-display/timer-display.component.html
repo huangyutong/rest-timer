@@ -1,0 +1,24 @@
+<div class="timer-wrap" [class.phase-work]="phase() === 'work'" [class.phase-break]="phase() === 'break'">
+  <div class="phase-label">{{ phaseLabel() }}</div>
+
+  <div class="countdown">
+    <span class="digit">{{ mm() }}</span>
+    <span class="colon">:</span>
+    <span class="digit">{{ ss() }}</span>
+  </div>
+
+  <div class="controls">
+    @if (!isRunning()) {
+      <button class="btn btn-primary" (click)="start.emit()">
+        ▶ Start
+      </button>
+    } @else {
+      <button class="btn btn-secondary" (click)="pause.emit()">
+        ⏸ Pause
+      </button>
+    }
+    <button class="btn btn-ghost" (click)="reset.emit()">
+      ↺ Reset
+    </button>
+  </div>
+</div>

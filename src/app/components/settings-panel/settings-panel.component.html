@@ -1,0 +1,44 @@
+<div class="settings-panel">
+  <h3 class="settings-title">Settings</h3>
+
+  <div class="field-row">
+    <label class="field-label" for="workMin">Work</label>
+    <div class="input-group">
+      <input
+        id="workMin"
+        type="number"
+        class="field-input"
+        [ngModel]="workMin()"
+        (ngModelChange)="workMin.set($event)"
+        min="1"
+        max="90"
+      />
+      <span class="unit">min</span>
+    </div>
+  </div>
+
+  <div class="field-row">
+    <label class="field-label" for="breakMin">Break</label>
+    <div class="input-group">
+      <input
+        id="breakMin"
+        type="number"
+        class="field-input"
+        [ngModel]="breakMin()"
+        (ngModelChange)="breakMin.set($event)"
+        min="1"
+        max="30"
+      />
+      <span class="unit">min</span>
+    </div>
+  </div>
+
+  <div class="field-row">
+    <label class="field-label">貓咪叫聲</label>
+    <button class="btn-mute" [class.muted]="muted()" (click)="toggleMute()">
+      {{ muted() ? '🔇 靜音中' : '🔊 開啟' }}
+    </button>
+  </div>
+
+  <button class="btn-apply" (click)="apply()">Apply</button>
+</div>

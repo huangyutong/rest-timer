@@ -1,0 +1,54 @@
+.memo-panel {
+  padding: 14px 16px 16px;
+  background: #fff;
+  border-top: 1px solid #eee;
+}
+
+.memo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.memo-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #aaa;
+}
+
+.memo-saved {
+  font-size: 11px;
+  color: #22c55e;
+  font-weight: 600;
+  animation: fade-in 0.2s ease;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(-2px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.memo-textarea {
+  width: 100%;
+  resize: none;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #1a1a2e;
+  background: #fafafa;
+  outline: none;
+  font-family: inherit;
+  transition: border-color 0.2s, background 0.2s;
+
+  &::placeholder { color: #ccc; }
+
+  &:focus {
+    border-color: #f97316;
+    background: #fff;
+  }
+}

@@ -1,0 +1,17 @@
+<div class="memo-panel">
+  <div class="memo-header">
+    <span class="memo-title">📝 待辦備忘</span>
+    @if (saved()) {
+      <span class="memo-saved">已儲存 ✓</span>
+    }
+  </div>
+
+  <textarea
+    class="memo-textarea"
+    placeholder="記下現在要做的事..."
+    [ngModel]="text()"
+    (ngModelChange)="onInput($event)"
+    rows="3"
+    spellcheck="false"
+  ></textarea>
+</div>
